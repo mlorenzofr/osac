@@ -163,7 +163,8 @@ aap:
   configAsCode:
     manifestSecret: "config-as-code-manifest-ig"
     secret: "config-as-code-ig"
-    eeImage: "ghcr.io/osac-project/osac-aap:latest"
+    # Custom EE with the dns.rfc2136 collection (built from the dns-rfc2136 branch).
+    eeImage: "quay.io/mlorenzofr/osac-aap:dns-rfc2136"
     projectGitUri: "https://github.com/osac-project/osac"
     projectGitBranch: "main"
   instanceGroups:
@@ -172,10 +173,18 @@ aap:
       config:
         HOSTED_CLUSTER_CONTROLLER_AVAILABILITY_POLICY: "SingleReplica"
         HOSTED_CLUSTER_INFRASTRUCTURE_AVAILABILITY_POLICY: "SingleReplica"
-        # Bare metal: no Route 53. OSAC skips DNS management; create the
-        # three records per cluster yourself (api, api-int, *.apps).
+        # Bare metal: no Route 53. OSAC manages the three records per cluster
+        # (api, api-int, *.apps) with RFC 2136 dynamic updates signed with a
+        # TSIG key; see osac-installer/docs/dns-backend.md.
         # Fixed at installation — do not change while any Cluster exists.
-        DNS_CLASS: "dns.noop.dns"
+        DNS_CLASS: "dns.rfc2136.dns"
+        DNS_ZONE: ""                              # set in values/stg/instance-secrets.yaml
+        DNS_RFC2136_SERVER: ""                    # set in values/stg/instance-secrets.yaml
+        DNS_RFC2136_PORT: "53"
+        DNS_RFC2136_PROTOCOL: "tcp"
+        DNS_RFC2136_KEY_NAME: "osac-stg"       # CHANGEME: TSIG key name
+        DNS_RFC2136_KEY_ALGORITHM: "hmac-sha256"
+        # DNS_SERVER: set in values/stg/instance-secrets.yaml if the zone is not delegated
         EXTERNAL_ACCESS_BASE_DOMAIN: ""           # set in values/stg/instance-secrets.yaml
         HOSTED_CLUSTER_BASE_DOMAIN: ""            # set in values/stg/instance-secrets.yaml
         EXTERNAL_ACCESS_SUPPORTED_BASE_DOMAINS: "" # set in values/stg/instance-secrets.yaml
