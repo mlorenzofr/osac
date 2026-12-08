@@ -170,10 +170,11 @@ aap:
     secret: "config-as-code-ig"
     # Custom EE with the dns.rfc2136 collection (built from the dns-rfc2136 branch).
     eeImage: "quay.io/mlorenzofr/osac-aap:dns-rfc2136"
-    # Playbooks with the rfc2136 role wiring live on the fork branch until
-    # the dns-rfc2136 work merges upstream.
+    # The project must carry the release-0.5 playbooks (e.g. bare-metal-pool,
+    # removed from main by OSAC-7259) plus the OSAC-7921 DNS wiring, so it
+    # points at this install branch pushed to the fork.
     projectGitUri: "https://github.com/mlorenzofr/osac"
-    projectGitBranch: "dns-rfc2136-v2"
+    projectGitBranch: "stg-0.5.0-rc.1"
   instanceGroups:
     clusterFulfillment:
       enabled: true
