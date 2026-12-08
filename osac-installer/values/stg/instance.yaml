@@ -28,8 +28,8 @@ global:
 operator:
   image:
     repository: ghcr.io/osac-project/osac-operator
-    # 0.5.0-rc.1 release-pinned image tag (matches osac-chart-v0.5.0-rc.1)
-    tag: sha-a48f36e
+    # 0.5.0-rc.2 release-pinned image tag (matches osac-chart-v0.5.0-rc.2)
+    tag: sha-9c92a89
     pullPolicy: IfNotPresent
   provisioning:
     provider: "aap"
@@ -67,8 +67,8 @@ service:
   images:
     service:
       repository: ghcr.io/osac-project/fulfillment-service
-      # 0.5.0-rc.1 release-pinned image tag (matches osac-chart-v0.5.0-rc.1)
-      tag: sha-a48f36e
+      # 0.5.0-rc.2 release-pinned image tag (matches osac-chart-v0.5.0-rc.2)
+      tag: sha-9c92a89
       pullPolicy: IfNotPresent
     envoy:
       repository: ghcr.io/osac-project/envoy
@@ -141,8 +141,8 @@ service:
 ui:
   enabled: true
   images:
-    # 0.5.0-rc.1 release-pinned image tag (matches osac-chart-v0.5.0-rc.1)
-    ui: ghcr.io/osac-project/osac-ui:sha-a48f36e
+    # 0.5.0-rc.2 release-pinned image tag (matches osac-chart-v0.5.0-rc.2)
+    ui: ghcr.io/osac-project/osac-ui:sha-9c92a89
   api:
     fulfillment:
       certs:
@@ -162,7 +162,7 @@ aap:
   bootstrap:
     enabled: true
     # Custom EE with the dns.rfc2136 collection (built from the dns-rfc2136
-    # branch); not part of the 0.5.0-rc.1 release.
+    # branch); not part of the 0.5.0-rc.2 release.
     image: quay.io/mlorenzofr/osac-aap:dns-rfc2136
     backoffLimit: 15
   configAsCode:
@@ -174,7 +174,7 @@ aap:
     # removed from main by OSAC-7259) plus the OSAC-7921 DNS wiring, so it
     # points at this install branch pushed to the fork.
     projectGitUri: "https://github.com/mlorenzofr/osac"
-    projectGitBranch: "stg-0.5.0-rc.1"
+    projectGitBranch: "stg-0.5.0-rc.2"
   instanceGroups:
     clusterFulfillment:
       enabled: true
@@ -213,8 +213,8 @@ hubAccess:
 bmf:
   image:
     repository: ghcr.io/osac-project/bare-metal-fulfillment-operator
-    # 0.5.0-rc.1 release-pinned image tag (matches osac-chart-v0.5.0-rc.1)
-    tag: sha-a48f36e
+    # 0.5.0-rc.2 release-pinned image tag (matches osac-chart-v0.5.0-rc.2)
+    tag: sha-9c92a89
     pullPolicy: IfNotPresent
   env:
     aapUrl: "http://osac-aap/api/controller"
@@ -244,8 +244,8 @@ clusterVersions:
 metering:
   image:
     repository: ghcr.io/osac-project/metering-service
-    # 0.5.0-rc.1 release-pinned image tag (matches osac-chart-v0.5.0-rc.1)
-    tag: sha-a48f36e
+    # 0.5.0-rc.2 release-pinned image tag (matches osac-chart-v0.5.0-rc.2)
+    tag: sha-9c92a89
     pullPolicy: IfNotPresent
   database:
     connection:
@@ -267,8 +267,8 @@ metering:
     enabled: true
     image:
       repository: ghcr.io/osac-project/metering-echo-adapter
-      # 0.5.0-rc.1 release-pinned image tag (matches osac-chart-v0.5.0-rc.1)
-      tag: sha-a48f36e
+      # 0.5.0-rc.2 release-pinned image tag (matches osac-chart-v0.5.0-rc.2)
+      tag: sha-9c92a89
       pullPolicy: IfNotPresent
   m360Adapter:
     enabled: false
