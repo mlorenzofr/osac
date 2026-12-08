@@ -1,3 +1,0 @@
----
-- name: Reject legacy RFC 2136 create
-  ansible.builtin.import_tasks: main.yaml
