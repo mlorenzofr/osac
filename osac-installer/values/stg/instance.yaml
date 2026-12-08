@@ -28,8 +28,9 @@ global:
 operator:
   image:
     repository: ghcr.io/osac-project/osac-operator
-    tag: latest
-    pullPolicy: Always
+    # 0.5.0-rc.1 release-pinned image tag (matches osac-chart-v0.5.0-rc.1)
+    tag: sha-a48f36e
+    pullPolicy: IfNotPresent
   provisioning:
     provider: "aap"
   vendorControllers:
@@ -66,8 +67,9 @@ service:
   images:
     service:
       repository: ghcr.io/osac-project/fulfillment-service
-      tag: latest
-      pullPolicy: Always
+      # 0.5.0-rc.1 release-pinned image tag (matches osac-chart-v0.5.0-rc.1)
+      tag: sha-a48f36e
+      pullPolicy: IfNotPresent
     envoy:
       repository: ghcr.io/osac-project/envoy
       tag: v1.33.0
@@ -139,7 +141,8 @@ service:
 ui:
   enabled: true
   images:
-    ui: ghcr.io/osac-project/osac-ui:latest
+    # 0.5.0-rc.1 release-pinned image tag (matches osac-chart-v0.5.0-rc.1)
+    ui: ghcr.io/osac-project/osac-ui:sha-a48f36e
   api:
     fulfillment:
       certs:
@@ -158,7 +161,9 @@ aap:
       name: "osac-aap"
   bootstrap:
     enabled: true
-    image: ghcr.io/osac-project/osac-aap:latest
+    # Custom EE with the dns.rfc2136 collection (built from the dns-rfc2136
+    # branch); not part of the 0.5.0-rc.1 release.
+    image: quay.io/mlorenzofr/osac-aap:dns-rfc2136
     backoffLimit: 15
   configAsCode:
     manifestSecret: "config-as-code-manifest-ig"
@@ -205,8 +210,9 @@ hubAccess:
 bmf:
   image:
     repository: ghcr.io/osac-project/bare-metal-fulfillment-operator
-    tag: latest
-    pullPolicy: Always
+    # 0.5.0-rc.1 release-pinned image tag (matches osac-chart-v0.5.0-rc.1)
+    tag: sha-a48f36e
+    pullPolicy: IfNotPresent
   env:
     aapUrl: "http://osac-aap/api/controller"
     aapInsecureSkipVerify: "true"
@@ -235,8 +241,9 @@ clusterVersions:
 metering:
   image:
     repository: ghcr.io/osac-project/metering-service
-    tag: latest
-    pullPolicy: Always
+    # 0.5.0-rc.1 release-pinned image tag (matches osac-chart-v0.5.0-rc.1)
+    tag: sha-a48f36e
+    pullPolicy: IfNotPresent
   database:
     connection:
       - secret:
@@ -257,7 +264,8 @@ metering:
     enabled: true
     image:
       repository: ghcr.io/osac-project/metering-echo-adapter
-      tag: latest
-      pullPolicy: Always
+      # 0.5.0-rc.1 release-pinned image tag (matches osac-chart-v0.5.0-rc.1)
+      tag: sha-a48f36e
+      pullPolicy: IfNotPresent
   m360Adapter:
     enabled: false
