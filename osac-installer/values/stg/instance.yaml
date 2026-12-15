@@ -196,6 +196,8 @@ aap:
         EXTERNAL_ACCESS_BASE_DOMAIN: ""           # set in values/stg/instance-secrets.yaml
         HOSTED_CLUSTER_BASE_DOMAIN: ""            # set in values/stg/instance-secrets.yaml
         EXTERNAL_ACCESS_SUPPORTED_BASE_DOMAINS: "" # set in values/stg/instance-secrets.yaml
+        # Internal network data: set in values/stg/instance-secrets.yaml.
+        CI_GUEST_INGRESS_IP_RANGE: ""             # set in values/stg/instance-secrets.yaml
     networkFulfillment:
       enabled: true
     storageFulfillment:
