@@ -161,15 +161,16 @@ aap:
       name: "osac-aap"
   bootstrap:
     enabled: true
-    # Custom EE with the dns.rfc2136 collection (built from the dns-rfc2136
-    # branch); not part of the 0.5.0-rc.2 release.
-    image: quay.io/mlorenzofr/osac-aap:dns-rfc2136
+    # Custom EE with the dns.rfc2136 collection, built from the
+    # stg-0.5.0-rc.2 install branch; not part of the 0.5.0-rc.2 release.
+    image: quay.io/mlorenzofr/osac-aap:stg-0.5.0-rc.2
     backoffLimit: 15
   configAsCode:
     manifestSecret: "config-as-code-manifest-ig"
     secret: "config-as-code-ig"
-    # Custom EE with the dns.rfc2136 collection (built from the dns-rfc2136 branch).
-    eeImage: "quay.io/mlorenzofr/osac-aap:dns-rfc2136"
+    # Custom EE with the dns.rfc2136 collection, built from the
+    # stg-0.5.0-rc.2 install branch.
+    eeImage: "quay.io/mlorenzofr/osac-aap:stg-0.5.0-rc.2"
     # The project must carry the release-0.5 playbooks (e.g. bare-metal-pool,
     # removed from main by OSAC-7259) plus the OSAC-7921 DNS wiring, so it
     # points at this install branch pushed to the fork.
